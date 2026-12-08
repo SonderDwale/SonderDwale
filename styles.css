@@ -1,0 +1,385 @@
+/* boodleboxbase */
+*, *::before, *::after { box-sizing: border-box; }	
+	:root { --pl: clamp(12px, 5vw, 70px); }
+
+/*GIF*/
+.fullscreen-gif {
+position: fixed;
+inset: 0;
+background: black;
+display: flex;
+justify-content: center;
+align-items: center;
+animation: fadeOut 3s ease-in-out .01s forwards;
+z-index: 9999;
+pointer-events: none;}
+	.fullscreen-gif img {
+		width: 50%;
+		max-height: 100%;
+		object-fit: contain;}
+			@keyframes fadeOut {
+					0% {opacity: 1;}
+					100% {opacity: 0;}
+				}
+
+/*-CREDIT-https://oudkee.neocities.org/tutorials/tutcrt-CREDIT-*/
+	.crt::before {
+		content: " ";
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+		background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+		linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+		z-index: 2;
+		background-size: 100% 2px, 3px 100%;
+		pointer-events: none;}
+			@keyframes flicker {
+				0% {opacity: 0.27861;}
+				5% {opacity: 0.34769;}
+				10% {opacity: 0.23604;}
+				15% {opacity: 0.10626;}
+				20% {opacity: 0.18128;}
+				25% {opacity: 0.10626;}
+				30% {opacity: 0.18128;}
+				35% {opacity: 0.23604;}}
+	.crt::after {
+		content: " ";
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+		background: rgba(18, 16, 16, 0.1);
+		opacity: 0;
+		z-index: 2;
+		pointer-events: none;
+		animation: flicker 0.15s infinite;}
+
+body {
+    margin: 0;
+    background-color: darkblue;
+}
+	h1 {
+		grid-column: 1 / -1;
+		font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'GNU Unifont', Verdana, Helvetica, sans-serif;
+		font-size: clamp(24px, 4vw, 26px);}
+	h2 {
+	font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'GNU Unifont', Verdana, Helvetica, sans-serif;
+	margin: -1px 0 -1px 1px;
+	font-size: clamp(24px, 4vw, 26px);}
+		* {box-sizing: border-box;}
+
+
+/*HEADER*/
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1%;
+	height: 60px;
+    background-color: #A7C7A7;
+	background-image: url(images/frog_flower.png);
+	background-size: 20%;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+	#nav {
+	width: fit-content;
+	height: fit-content;
+	align-self: start;
+	padding: 5px;
+	background-color: #839c83;
+	border-radius: 4px;
+	overflow: hidden;
+	}
+		#nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;}
+			#nav li a {
+			display: block;
+			color: rgb(190, 236, 204);
+			text-align: center;
+			padding: 1px 15px;
+			text-decoration: none;}
+				#nav li a:hover {
+				background-color: #A7C7A7;
+				color: black;
+				}
+#banner {
+    height: 250px;
+    background-color: #beb0cc;
+	border: #A7C7A7 groove 5px;
+
+}
+
+/*INDEX CONTENT*/
+.content {
+    position: relative;
+    isolation: isolate;
+    background-color: #A7C7A7;
+    border: 6px solid #839c83;
+    padding: 110px 16px 16px;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    align-items: start;}
+		.content::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background-image: url('images/rbg.png');
+			background-size: cover;
+			background-position: center;
+			opacity: 0.25;
+			pointer-events: none;
+		}
+    #profile {
+        position: absolute;
+        top: -75px;
+        left: var(--pl);
+        height: 150px;
+        width: 170px;
+        border: 9px solid transparent;
+        border-radius: 50%;
+        background:
+            url(images/frog.jpg) center / cover no-repeat padding-box,
+            linear-gradient(to bottom, #839c83 50%, #A7C7A7 50%) border-box;
+        background-size: cover;
+        background-repeat: no-repeat;}
+        #dot {
+            position: absolute;
+            top: -80px;
+            left: calc(var(--pl) + 145px);
+            width: 23px; 
+            height: 23px;
+            background-color: #839c83;
+            border-radius: 50%;}
+        #dot2 {
+            position: absolute;
+            top: -70px;
+            left: calc(var(--pl) + 180px);
+            width: 17px; 
+            height: 17px;
+            background-color: #839c83;
+            border-radius: 50%;}
+        #status {
+            position: absolute;
+            top: -60px;
+            left: calc(var(--pl) + 200px);
+            width: min(225px, calc(100% - var(--pl) - 160px));
+            height: 45px;
+            background-color: #839c83;
+            border-radius: 25px;
+            font-family: "Lucida Console", "Courier New", monospace;
+            font-size: 12px;
+            text-align: center;
+            display: grid;
+            place-content: center;
+        }
+	.tab, #art, #about, #tos {
+		position: static;
+		gap: 5px;
+		padding: 5px;
+		border-radius: 4px;
+		background-color: #839c83;
+		overflow: hidden;}
+		.tab button {
+		background-color: inherit;
+		float: left;
+		border: none;
+		outline: none;
+		cursor: pointer;
+		padding: 14px 16px;
+		transition: 0.3s;
+		font-size: 17px;
+		color: rgb(190, 236, 204); }
+			.tab button:hover {
+			background-color: #A7C7A7;
+			color: black;}
+				.tab button.active {
+				background-color: #ccc;}
+					.tabcontent {
+					display: none;
+					padding: 6px 12px;
+					border-top: none;}
+
+		/*GALLERY*/
+		#art {
+			display: grid;
+			grid-template-columns: repeat(5, 1fr);}
+		#art div {
+			background-color: rgba(255,255,255,0.8);
+			text-align: center;
+			font-size: clamp(18px, 4vw, 30px);
+			aspect-ratio: 1;
+			display: grid;
+			place-items: center;
+			overflow: hidden;}
+		#art div img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;  
+			display: block; 
+			cursor: pointer;}
+			#art img:focus-visible {
+				outline-offset: -3px;}
+				/*POP-UP W3Schools*/
+				#lightbox {
+					box-sizing: border-box;
+					padding: 20px;
+					background: transparent;}
+					#lightbox[open] {
+						display: grid;
+						place-items: center;}
+						#lightbox::backdrop {
+							background-color: rgba(0, 0, 0, 0.85);}
+					#lightbox-img {
+						display: block;
+						max-width: 90vw;
+						max-height: 85vh;
+						object-fit: contain;}
+					#lightbox-close {
+						position: fixed;
+						top: 16px;
+						right: 24px;
+						z-index: 1;
+						background: transparent;
+						color: white;
+						font-size: 40px;
+						cursor: pointer;
+					}
+
+		/*WRITING (boodlebox help)*/
+		.tile {
+			width: 200px;
+			max-width: 100%;
+			padding: 15px;
+			border: 1px solid #2f5d62;
+			background: rgba(255,255,255,0.8);
+			color: inherit;
+			text-align: left;
+			cursor: pointer;}
+			.dialog {
+			width: 400px;
+			max-width: 80%;
+			border: none;
+			background: rgba(255,255,255,0.8); }
+			.dialog::backdrop {
+				background: rgb(0 0 0 / 60%);
+			}
+				
+		#about {
+			margin: 15px;
+			padding: 15px;
+			grid-template-columns: 1fr;}
+	
+/*END OF INDEX CONTENT*/
+
+/*TOS/CONTACT CONTENT*/
+	#tos{grid-template-columns: 1fr;
+	padding: 14px;}
+		#tos img {margin: -10% 0 -10% 5%}	
+
+	/*Guestbook*/
+			textarea{
+				scroll-behavior: auto;}
+			.option{
+				background-color: rgb(255, 255, 255);
+				font-size: large;
+			}
+			#button input{
+				background-color: rgb(255, 255, 255);
+				color: #839c83;
+				border:2px solid rgb(255, 255, 255);
+				font-size: large;
+			}
+			#container {width: 60%;
+				background-color: #839c83;
+				padding: 14px;
+				border-radius: 14px;
+			}
+
+		#entries {
+			width: 40%;
+			margin-top: 20px;
+		}
+			#entry-list {
+				display: flex;
+				flex-direction: column;
+				gap: 20px;}
+				.entry {
+					--line: 32px;
+					background-image: url("images/notebook-paper.png");
+					background-size: 100% 100%;
+					background-repeat: no-repeat;
+
+					line-height: var(--line);
+					padding: 40px 30px 40px 80px;
+					min-height: 120px;}
+						.entry strong,
+						.entry p,
+						.entry small {
+							display: block;
+							margin: 0;
+						}
+
+/*End of TOS/CONTACT CONTENT*/
+
+/*FUN CONTENT*/
+
+.prank {position: relative;
+	top: 50%;
+	left: .5;
+  align-items: center;
+  text-align: center;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.prank img {
+  width: 250px;        
+  max-width: 90%;
+}
+
+.prank h1 {
+  font-size: 4rem;
+}
+
+.prank p {
+  font-size: 1.75rem;
+}
+
+/*MOBILE*/
+@media (max-width: 768px) {
+	.fullscreen-gif img {width: 80%;}
+
+    .top-bar {justify-content: center;}
+		#nav {
+			height: 36px;
+			width: 45%;}
+		#nav ul {justify-content: center;}
+		#nav li a {text-align: center;}
+
+    #banner {height: 120px;}
+
+    .content {grid-template-columns: 1fr;
+		padding-top: 90px;}
+	#art {grid-template-columns: repeat(3, 1fr);}
+    #profile {width: 130px;
+		height: 115px;
+		top: -60px;}
+		#dot {top: calc(var(--pl) * 0 - 75px);
+			left: calc(var(--pl) + 110px);}
+		#dot2 {top: calc(var(--pl) * 0 - 75px);
+			left: calc(var(--pl) + 140px);}		
+		#status {transform: scale(0.8);
+		left: calc(var(--pl) + 140px);}
+	}
