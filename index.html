@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>
+SonderDwale
+</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+ <script src="myscript.js" defer></script>
+</head>
+
+<body>
+	<div class="crt"></div>
+	<div class="fullscreen-gif">
+		<img src="images/Newlogo-ezgif.com-video-to-gif-converter.gif" alt="Intro GIF">
+	</div>
+
+	<div class="top-bar">
+		<div id="nav">
+			<ul>	
+				<li><a href="index.html">Home</a></li>
+          		<li><a href="contact.html">Contact</a></li>
+				<li><a href="funindex.html">FUN!</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="banner">
+		<img src="images/tree_spread.jpg" alt="banner image" style="width:100%; height: 100%;">
+	</div>
+
+<div class="content">
+	<div id="profile"></div>
+		<div id="dot"></div>
+		<div id="dot2"></div>
+			<div id="status">“Do you have any ibuprofen? I got a headache.”</div>
+	<div id="about">
+        <div class="item1"><h1>About Me</h1></div>
+        <div class="item2">Kumasta! I am a college student here in the West! I've been creating for more than decade.
+I'm interested in traditional 2D digital art / animation, but dabble in everything. I'm working on my coding skills (as you can see) and for the 2026 year I've been making watercolors out of fauna and minerals!  This is a showcase for me to show off all my skills across different mediums. Please explore!</div>
+    </div>
+
+	<div class="tab">
+		<button class="tablinks" onclick="openTab(event, 'ArtTab')">Art</button>
+		<button class="tablinks" onclick="openTab(event, 'Writing')">Writing</button>
+		<button class="tablinks" onclick="openTab(event, 'Music')">Music</button>
+	</div>
+		<div id="ArtTab" class="tabcontent">
+			<div id="art">
+				<div class="item1"><img src="images/paint.jpg" alt="close up of a muller in paint."></div>
+				<div class="item2"><img src="images/ink.jpg" alt="assorted rubber blocks of linocuts."></div>
+				<div class="item3"><img src="images/Before_Egg.jpg" alt="digital image of a crow and figure."></div>
+				<div class="item4"><img src="images/uh_oh.jpg" alt="pixel art of a cat in the street."></div>
+				<div class="item5"><img src="images/garden.jpg" alt="ink drawing of a front garden."></div>
+				<div class="item6"><img src="images/home.jpg" alt="charcoal drawing of an amalgamation of homes, faces, and figures."></div>
+				<div class="item7"><img src="images/murletta.jpg" alt="linocut of a black bird."></div>
+				<div class="item8"><img src="images/still_life.jpg" alt="black and white oil painting of a still life."></div>
+				<div class="item9"><img src="images/nourishment.jpg" alt="watercolor painting made of natural pigments."></div>
+				<div class="item10"><img src="images/nurture.jpg" alt="embroidery made with thread dyed with natural pigments."></div>
+			</div>
+		</div>
+
+		<div id="Writing" class="tabcontent">
+			<button class="tile" data-target="reader-1">
+				<span>He had driven half the night...</span>
+			</button>
+				<dialog id="reader-1" aria-labelledby="title-1">
+					<h2 id="title-1">He Had Driven Half The Night</h2>
+					<p>He had driven half the night<br>
+						A mission not recognized by light<br>
+						Barely half dressed<br>
+						A fire in his chest<br>
+						Shadows dance across his face<br>
+						Dash out of pace<br>
+						Awoke by knocking<br>
+						Rudely not bird singing<br>
+						Trees riddled in bark<br>
+						His flying lark<br>
+						Ripped out of dreams<br>
+						Morning glittering gleams<br>
+						There it was again<br>
+						Louder than any gun man<br>
+						He exited his car<br>
+						He had come thus far<br>
+						"I've come homewrecker<br>
+						to kill this woodpecker"
+					</p>
+					<button class="close" aria-label="Close">Close</button>
+				</dialog>
+			<button class="tile" data-target="reader-2">
+				<span>My heart is internal in my chest...</span>
+			</button>
+				<dialog id="reader-2" aria-labelledby="title-2">
+					<h2 id="title-2">My heart is internal in my chest...</h2>
+					<p>My heart is internal in my chest<br>
+						External in my pillow and in my table<br>
+						Beat, beat, beat<br>
+						Fast as a butterfly, as a hummingbird's wings<br>
+						Keep me on my toes, bowling ball falling headfirst<br>
+						Keep me awake yellow can ambrosia<br>
+						Battery acid attached to muted receptors<br>
+						Caffeine thumping through my veins<br>
+						Gulp, gulp, gulp<br>
+						Lines of code build my webbing eyes.<br>
+						Lines after lines, disco ball grids.<br>
+						Keyboard into keycaps,<br>
+						Curly brackets close my eyes<br>
+						Click, click, click<br>
+						Now in class turn getting closer, wire plugged in<br>
+						Now I'm shouting getting louder,<br>
+						Blah, blah, blah<br>
+					</p>
+					<button class="close" aria-label="Close">Close</button>
+				</dialog>
+				
+		</div>
+
+		<div id="Music" class="tabcontent">
+			<h2>Study Music</h2>
+			<iframe data-testid="embed-iframe" 
+				style="border-radius:12px; width:stretch; border:0;" 
+					src="https://open.spotify.com/embed/playlist/4OXRpZuRqapLGrQts87AaZ?utm_source=generator&si=45716f5d69764468" 
+						height="352" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+							loading="lazy">
+			</iframe>
+		</div>
+
+
+	<dialog id="lightbox" aria-label="Enlarged artwork">
+			<button id="lightbox-close" type="button" aria-label="Close">
+
+			</button>
+			<img id="lightbox-img" src="#" alt="">
+	</dialog>
+
+<iframe data-testid="embed-iframe"
+	style="border-radius:12px; width:stretch; border:0;"
+		src="https://open.spotify.com/embed/playlist/37i9dQZEVXgAwyRt68dMN4?utm_source=generator&si=4c69c5e211cf4143" 	
+			height="352" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+				loading="lazy">
+</iframe>
+</div>
+
+</body>
+</html>
