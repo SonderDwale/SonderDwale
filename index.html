@@ -1,145 +1,377 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<title>
-SonderDwale
-</title>
-<meta charset="UTF-8">
-<link rel="stylesheet" href="styles.css">
- <script src="myscript.js" defer></script>
-</head>
+/* boodleboxbase */
+*, *::before, *::after { box-sizing: border-box; }	
+	:root { --pl: clamp(12px, 5vw, 70px); }
 
-<body>
-	<div class="crt"></div>
-	<div class="fullscreen-gif">
-		<img src="images/Newlogo-ezgif.com-video-to-gif-converter.gif" alt="Intro GIF">
-	</div>
+/*GIF*/
+.fullscreen-gif {
+position: fixed;
+inset: 0;
+background: black;
+display: flex;
+justify-content: center;
+align-items: center;
+animation: fadeOut 3s ease-in-out .01s forwards;
+z-index: 9999;
+pointer-events: none;}
+	.fullscreen-gif img {
+		width: 50%;
+		max-height: 100%;
+		object-fit: contain;}
+			@keyframes fadeOut {
+					0% {opacity: 1;}
+					100% {opacity: 0;}
+				}
 
-	<div class="top-bar">
-		<div id="nav">
-			<ul>	
-				<li><a href="index.html">Home</a></li>
-          		<li><a href="contact.html">Contact</a></li>
-				<li><a href="funindex.html">FUN!</a></li>
-			</ul>
-		</div>
-	</div>
+/*-CREDIT-https://oudkee.neocities.org/tutorials/tutcrt-CREDIT-*/
+	.crt::before {
+		content: " ";
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+		background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+		linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+		z-index: 2;
+		background-size: 100% 2px, 3px 100%;
+		pointer-events: none;}
+			@keyframes flicker {
+				0% {opacity: 0.27861;}
+				5% {opacity: 0.34769;}
+				10% {opacity: 0.23604;}
+				15% {opacity: 0.10626;}
+				20% {opacity: 0.18128;}
+				25% {opacity: 0.10626;}
+				30% {opacity: 0.18128;}
+				35% {opacity: 0.23604;}}
+	.crt::after {
+		content: " ";
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+		background: rgba(18, 16, 16, 0.1);
+		opacity: 0;
+		z-index: 2;
+		pointer-events: none;
+		animation: flicker 0.15s infinite;}
 
-	<div id="banner">
-		<img src="images/tree_spread.jpg" alt="banner image" style="width:100%; height: 100%;">
-	</div>
+body {
+    margin: 0;
+    background-color: darkblue;
+}
+	h1 {
+		grid-column: 1 / -1;
+		font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'GNU Unifont', Verdana, Helvetica, sans-serif;
+		font-size: clamp(24px, 4vw, 26px);}
+	h2 {
+	font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'GNU Unifont', Verdana, Helvetica, sans-serif;
+	margin: -1px 0 -1px 1px;
+	font-size: clamp(24px, 4vw, 26px);}
+		* {box-sizing: border-box;}
 
-<div class="content">
-	<div id="profile"></div>
-		<div id="dot"></div>
-		<div id="dot2"></div>
-			<div id="status">“Do you have any ibuprofen? I got a headache.”</div>
-	<div id="about">
-        <div class="item1"><h1>About Me</h1></div>
-        <div class="item2">Kumasta! I am a college student here in the West! I've been creating for more than decade.
-I'm interested in traditional 2D digital art / animation, but dabble in everything. I'm working on my coding skills (as you can see) and for the 2026 year I've been making watercolors out of fauna and minerals!  This is a showcase for me to show off all my skills across different mediums. Please explore!</div>
-    </div>
 
-	<div class="tab">
-		<button class="tablinks" onclick="openTab(event, 'ArtTab')">Art</button>
-		<button class="tablinks" onclick="openTab(event, 'Writing')">Writing</button>
-		<button class="tablinks" onclick="openTab(event, 'Music')">Music</button>
-	</div>
-		<div id="ArtTab" class="tabcontent">
-			<div id="art">
-				<div class="item1"><img src="images/paint.jpg" alt="close up of a muller in paint."></div>
-				<div class="item2"><img src="images/ink.jpg" alt="assorted rubber blocks of linocuts."></div>
-				<div class="item3"><img src="images/Before_Egg.jpg" alt="digital image of a crow and figure."></div>
-				<div class="item4"><img src="images/uh_oh.jpg" alt="pixel art of a cat in the street."></div>
-				<div class="item5"><img src="images/garden.jpg" alt="ink drawing of a front garden."></div>
-				<div class="item6"><img src="images/home.jpg" alt="charcoal drawing of an amalgamation of homes, faces, and figures."></div>
-				<div class="item7"><img src="images/murletta.jpg" alt="linocut of a black bird."></div>
-				<div class="item8"><img src="images/still_life.jpg" alt="black and white oil painting of a still life."></div>
-				<div class="item9"><img src="images/nourishment.jpg" alt="watercolor painting made of natural pigments."></div>
-				<div class="item10"><img src="images/nurtur.jpg" alt="embroidery made with thread dyed with natural pigments."></div>
-			</div>
-		</div>
+/*HEADER*/
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1%;
+	height: 60px;
+    background-color: #A7C7A7;
+	background-image: url(images/frog_flower.png);
+	background-size: 20%;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+	#nav {
+	width: fit-content;
+	height: fit-content;
+	align-self: start;
+	padding: 5px;
+	background-color: #839c83;
+	border-radius: 4px;
+	overflow: hidden;
+	}
+		#nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;}
+			#nav li a {
+			display: block;
+			color: rgb(190, 236, 204);
+			text-align: center;
+			padding: 1px 15px;
+			text-decoration: none;}
+				#nav li a:hover {
+				background-color: #A7C7A7;
+				color: black;
+				}
+#banner {
+    height: 250px;
+    background-color: #beb0cc;
+	border: #A7C7A7 groove 5px;
 
-		<div id="Writing" class="tabcontent">
-			<button class="tile" data-target="reader-1">
-				<span>He had driven half the night...</span>
-			</button>
-				<dialog id="reader-1" aria-labelledby="title-1">
-					<h2 id="title-1">He Had Driven Half The Night</h2>
-					<p>He had driven half the night<br>
-						A mission not recognized by light<br>
-						Barely half dressed<br>
-						A fire in his chest<br>
-						Shadows dance across his face<br>
-						Dash out of pace<br>
-						Awoke by knocking<br>
-						Rudely not bird singing<br>
-						Trees riddled in bark<br>
-						His flying lark<br>
-						Ripped out of dreams<br>
-						Morning glittering gleams<br>
-						There it was again<br>
-						Louder than any gun man<br>
-						He exited his car<br>
-						He had come thus far<br>
-						"I've come homewrecker<br>
-						to kill this woodpecker"
-					</p>
-					<button class="close" aria-label="Close">Close</button>
-				</dialog>
-			<button class="tile" data-target="reader-2">
-				<span>My heart is internal in my chest...</span>
-			</button>
-				<dialog id="reader-2" aria-labelledby="title-2">
-					<h2 id="title-2">My heart is internal in my chest...</h2>
-					<p>My heart is internal in my chest<br>
-						External in my pillow and in my table<br>
-						Beat, beat, beat<br>
-						Fast as a butterfly, as a hummingbird's wings<br>
-						Keep me on my toes, bowling ball falling headfirst<br>
-						Keep me awake yellow can ambrosia<br>
-						Battery acid attached to muted receptors<br>
-						Caffeine thumping through my veins<br>
-						Gulp, gulp, gulp<br>
-						Lines of code build my webbing eyes.<br>
-						Lines after lines, disco ball grids.<br>
-						Keyboard into keycaps,<br>
-						Curly brackets close my eyes<br>
-						Click, click, click<br>
-						Now in class turn getting closer, wire plugged in<br>
-						Now I'm shouting getting louder,<br>
-						Blah, blah, blah<br>
-					</p>
-					<button class="close" aria-label="Close">Close</button>
-				</dialog>
+}
+
+/*INDEX CONTENT*/
+.content {
+    position: relative;
+    isolation: isolate;
+    background-color: #A7C7A7;
+    border: 6px solid #839c83;
+    padding: 110px 16px 16px;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    align-items: start;}
+		.content::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background-image: url('images/rbg.png');
+			background-size: cover;
+			background-position: center;
+			opacity: 0.25;
+			pointer-events: none;
+		}
+    #profile {
+        position: absolute;
+        top: -75px;
+        left: var(--pl);
+        height: 150px;
+        width: 170px;
+        border: 9px solid transparent;
+        border-radius: 50%;
+        background:
+            url(images/frog.jpg) center / cover no-repeat padding-box,
+            linear-gradient(to bottom, #839c83 50%, #A7C7A7 50%) border-box;
+        background-size: cover;
+        background-repeat: no-repeat;}
+        #dot {
+            position: absolute;
+            top: -80px;
+            left: calc(var(--pl) + 145px);
+            width: 23px; 
+            height: 23px;
+            background-color: #839c83;
+            border-radius: 50%;}
+        #dot2 {
+            position: absolute;
+            top: -70px;
+            left: calc(var(--pl) + 180px);
+            width: 17px; 
+            height: 17px;
+            background-color: #839c83;
+            border-radius: 50%;}
+        #status {
+            position: absolute;
+            top: -60px;
+            left: calc(var(--pl) + 200px);
+            width: min(225px, calc(100% - var(--pl) - 160px));
+            height: 45px;
+            background-color: #839c83;
+            border-radius: 25px;
+            font-family: "Lucida Console", "Courier New", monospace;
+            font-size: 12px;
+            text-align: center;
+            display: grid;
+            place-content: center;
+        }
+	.tab, #art, #about, #tos {
+		position: static;
+		gap: 5px;
+		padding: 5px;
+		border-radius: 4px;
+		background-color: #839c83;
+		overflow: hidden;}
+		.tab button {
+		background-color: inherit;
+		float: left;
+		border: none;
+		outline: none;
+		cursor: pointer;
+		padding: 14px 16px;
+		transition: 0.3s;
+		font-size: 17px;
+		color: rgb(190, 236, 204); }
+			.tab button:hover {
+			background-color: #A7C7A7;
+			color: black;}
+				.tab button.active {
+				background-color: #ccc;}
+					.tabcontent {
+					display: none;
+					padding: 6px 12px;
+					border-top: none;}
+
+		/*GALLERY*/
+		#art {
+			display: grid;
+			grid-template-columns: repeat(5, 1fr);}
+		#art div {
+			background-color: rgba(255,255,255,0.8);
+			text-align: center;
+			font-size: clamp(18px, 4vw, 30px);
+			aspect-ratio: 1;
+			display: grid;
+			place-items: center;
+			overflow: hidden;}
+		#art div img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;  
+			display: block; 
+			cursor: pointer;}
+			#art img:focus-visible {
+				outline-offset: -3px;}
+				/*POP-UP W3Schools*/
+				#lightbox {
+					box-sizing: border-box;
+					padding: 20px;
+					background: transparent;}
+					#lightbox[open] {
+						display: grid;
+						place-items: center;}
+						#lightbox::backdrop {
+							background-color: rgba(0, 0, 0, 0.85);}
+					#lightbox-img {
+						display: block;
+						max-width: 90vw;
+						max-height: 85vh;
+						object-fit: contain;}
+					#lightbox-close {
+						position: fixed;
+						top: 16px;
+						right: 24px;
+						z-index: 1;
+						background: transparent;
+						color: white;
+						font-size: 40px;
+						cursor: pointer;
+					}
+
+		/*WRITING (boodlebox help)*/
+		.tile {
+			width: 200px;
+			max-width: 100%;
+			padding: 15px;
+			border: 1px solid #2f5d62;
+			background: rgba(255,255,255,0.8);
+			color: inherit;
+			text-align: left;
+			cursor: pointer;}
+			.dialog {
+			width: 400px;
+			max-width: 80%;
+			border: none;
+			background: rgba(255,255,255,0.8); }
+			.dialog::backdrop {
+				background: rgb(0 0 0 / 60%);
+			}
 				
-		</div>
+		#about {
+			margin: 15px;
+			padding: 15px;
+			grid-template-columns: 1fr;}
+	
+/*END OF INDEX CONTENT*/
 
-		<div id="Music" class="tabcontent">
-			<h2>Study Music</h2>
-			<iframe data-testid="embed-iframe" 
-				style="border-radius:12px; width:stretch; border:0;" 
-					src="https://open.spotify.com/embed/playlist/4OXRpZuRqapLGrQts87AaZ?utm_source=generator&si=45716f5d69764468" 
-						height="352" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-							loading="lazy">
-			</iframe>
-		</div>
+/*TOS/CONTACT CONTENT*/
+	#tos{grid-template-columns: 1fr;
+	padding: 14px;}
+		#tos img {margin: -10% 0 -10% 5%}	
 
+	/*Guestbook*/
+			textarea{
+				scroll-behavior: auto;}
+			.option{
+				background-color: rgb(255, 255, 255);
+				font-size: large;
+			}
+			#button input{
+				background-color: rgb(255, 255, 255);
+				color: #839c83;
+				border:2px solid rgb(255, 255, 255);
+				font-size: large;
+			}
+			#container {width: 60%;
+				background-color: #839c83;
+				padding: 14px;
+				border-radius: 14px;
+			}
 
-	<dialog id="lightbox" aria-label="Enlarged artwork">
-			<button id="lightbox-close" type="button" aria-label="Close">
+		#entries {
+			width: 40%;
+			margin-top: 20px;
+		}
+			#entry-list {
+				display: flex;
+				flex-direction: column;
+				gap: 20px;}
+				.entry {
+					--line: 32px;
+					background-image: url("images/notebook-paper.png");
+					background-size: 100% 100%;
+					background-repeat: no-repeat;
+					line-height: var(--line);
+					padding: 40px 30px 40px 80px;
+					min-height: 120px;}
+						.entry strong,
+						.entry p,
+						.entry small {
+							display: block;
+							margin: 0;
+						}
 
-			</button>
-			<img id="lightbox-img" src="#" alt="">
-	</dialog>
+/*End of TOS/CONTACT CONTENT*/
 
-<iframe data-testid="embed-iframe"
-	style="border-radius:12px; width:stretch; border:0;"
-		src="https://open.spotify.com/embed/playlist/37i9dQZEVXgAwyRt68dMN4?utm_source=generator&si=4c69c5e211cf4143" 	
-			height="352" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-				loading="lazy">
-</iframe>
-</div>
+/*FUN CONTENT*/
+.prank {position: relative;
+	top: 50%;
+	left: .5;
+	align-items: center;
+	text-align: center;
+	padding: 15px;
+	box-sizing: border-box;}
+	.prank img {
+	width: 250px;        
+	max-width: 90%;}
+		.prank h1 {
+		font: size 48px;px;}
+			.prank p {
+			font-size: 24px;
+			}
 
-</body>
-</html>
+/*MOBILE*/
+@media (max-width: 768px) {
+	.fullscreen-gif img {width: 80%;}
+
+    .top-bar {justify-content: center;}
+		#nav {
+			height: 36px;
+			width: 45%;}
+		#nav ul {justify-content: center;}
+		#nav li a {text-align: center;}
+
+    #banner {height: 120px;}
+
+    .content {grid-template-columns: 1fr;
+		padding-top: 90px;}
+	#art {grid-template-columns: repeat(3, 1fr);}
+    #profile {width: 130px;
+		height: 115px;
+		top: -60px;}
+		#dot {top: calc(var(--pl) * 0 - 75px);
+			left: calc(var(--pl) + 110px);}
+		#dot2 {top: calc(var(--pl) * 0 - 75px);
+			left: calc(var(--pl) + 140px);}		
+		#status {transform: scale(0.8);
+		left: calc(var(--pl) + 140px);}
+	}
